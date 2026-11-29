@@ -1,0 +1,71 @@
+### Проверка корневого маршрута
+GET http://localhost:3000/
+
+### Проверка статуса
+GET http://localhost:3000/api/status
+
+### Проверка health
+GET http://localhost:3000/health
+
+### Получить всех пользователей
+GET http://localhost:3000/api/users
+
+### Фильтр по роли
+GET http://localhost:3000/api/users?role=admin
+
+### Поиск по имени
+GET http://localhost:3000/api/users?search=иван
+
+### Пользователь по ID
+GET http://localhost:3000/api/users/2
+
+### Неверный ID (400)
+GET http://localhost:3000/api/users/abc
+
+### Создать пользователя
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "name": "Алексей Смирнов",
+  "email": "alex@example.com",
+  "role": "user"
+}
+
+### Обновить пользователя
+PUT http://localhost:3000/api/users/1
+Content-Type: application/json
+
+{
+  "name": "Иван Петров",
+  "role": "admin"
+}
+
+### Удалить пользователя
+DELETE http://localhost:3000/api/users/3
+
+### Все товары
+GET http://localhost:3000/api/products
+
+### Товары категории electronics
+GET http://localhost:3000/api/products?category=electronics
+
+### Товары в наличии и в диапазоне цен
+GET http://localhost:3000/api/products?inStock=true&minPrice=1000&maxPrice=40000
+
+### Товар по ID
+GET http://localhost:3000/api/products/2
+
+### Создать товар
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+  "name": "Планшет",
+  "price": 25000,
+  "category": "electronics",
+  "inStock": true
+}
+
+### Несуществующий маршрут (404)
+GET http://localhost:3000/api/unknown
