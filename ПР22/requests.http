@@ -1,0 +1,22 @@
+# Авторы
+curl http://localhost:3000/api/authors
+curl http://localhost:3000/api/authors/1
+curl -X POST http://localhost:3000/api/authors \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Новый Автор","email":"new@example.com"}'
+curl -X PUT http://localhost:3000/api/authors/1 \
+  -H "Content-Type: application/json" \
+  -d '{"bio":"Обновлённая биография"}'
+curl -X DELETE http://localhost:3000/api/authors/4
+
+# Книги
+curl "http://localhost:3000/api/books?page=1&limit=2"
+curl "http://localhost:3000/api/books?search=1984"
+curl http://localhost:3000/api/books/1
+curl -X POST http://localhost:3000/api/books \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Новая книга","year":2024,"author_id":1,"category_id":1}'
+curl -X PUT http://localhost:3000/api/books/1 \
+  -H "Content-Type: application/json" \
+  -d '{"year":1870}'
+curl -X DELETE http://localhost:3000/api/books/1
