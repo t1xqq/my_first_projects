@@ -1,0 +1,50 @@
+### Health check
+GET http://localhost:5000/api/health
+
+### Список всех элементов
+GET http://localhost:5000/api/items
+
+### Создать элемент
+POST http://localhost:5000/api/items
+Content-Type: application/json
+
+{
+  "title": "Пример задачи",
+  "description": "Описание задачи",
+  "completed": false
+}
+
+### Получить по id
+GET http://localhost:5000/api/items/1
+
+### Обновить (PUT)
+PUT http://localhost:5000/api/items/1
+Content-Type: application/json
+
+{
+  "title": "Обновлённая задача",
+  "description": "Новое описание",
+  "completed": true
+}
+
+### Частичное обновление (PATCH)
+PATCH http://localhost:5000/api/items/1
+Content-Type: application/json
+
+{
+  "completed": false
+}
+
+### Удалить
+DELETE http://localhost:5000/api/items/1
+
+### Ошибка — нет title
+POST http://localhost:5000/api/items
+Content-Type: application/json
+
+{
+  "description": "нет заголовка"
+}
+
+### Ошибка — несуществующий id
+GET http://localhost:5000/api/items/9999
